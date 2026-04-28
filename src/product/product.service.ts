@@ -1,26 +1,40 @@
 import { Injectable } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
+import { ProductDto } from './dto/product.dto';
+import { productDB ,Product} from './entities/product.entity';
 
 @Injectable()
 export class ProductService {
-  create(createProductDto: CreateProductDto) {
-    return 'This action adds a new product';
+  create(createProductDto: CreateProductDto):ProductDto {
+  const maxId =Math.max(...productDB.map(p=>p.id));
+  const newProduct = new Product({...createProductDto,id :maxId+1,isDiscounted:false});
+  productDB.push(newProduct);
+  return newProduct;
   }
 
   findAll() {
-    return `This action returns all product`;
+    return productDB;
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} product`;
+    return  productDB.find(p=>p.id);
   }
 
-  update(id: number, updateProductDto: UpdateProductDto) {
-    return `This action updates a #${id} product`;
+  update(id: number, updateProductDto: UpdateProductDto):ProductDto|undefined{
+    const product=productDB.find(p=>p.id===id);
+if (!product)  {
+  return undefined;
+} Object.assign(product,updateProductDto);
+return product;
   }
-
-  remove(id: number) {
-    return `This action removes a #${id} product`;
+  remove(id: number):ProductDto|undefined{
+    const productIndex = productDB.findIndex(p=>p.id ===id);
+    if(productIndex ===-1){
+      return undefined;
+    }
+    return productDB.splice(productIndex,1)[0];
   }
 }
+
+

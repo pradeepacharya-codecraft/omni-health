@@ -1,32 +1,47 @@
-export interface Iproduct{
-    id:number;
-    name:string;
-    price:number;
-    description:string;
-    isDiscounted?:boolean|undefined;
+export interface IProduct {
+  id: number;
+  name: string;
+  price: number;
+  description: string;
+  isDiscounted?: boolean;
 }
+
 export class Product {
-    id:number;
-    name:string;
-    price:number;
-    description:string;
-    isDiscounted:boolean;
+  id: number;
+  name: string;
+  price: number;
+  description: string;
+  isDiscounted: boolean;
 
-    constructor(product:Iproduct){
-        this.id=product.id;
-        this.name=product.name;
-        this.description = product.description;
-        this.price=product.price;
-        this.isDiscounted=product.isDiscounted??false;
-    }
+  constructor(product: IProduct) {
+    this.id = product.id;
+    this.name = product.name;
+    this.price = product.price;
+    this.description = product.description;
 
-
+    this.isDiscounted = product.isDiscounted ?? false;
+  }
 }
-
-export const productDB:Array<Product> = [
-    new Product({id:1,name:"Prd1",description:"dolo",price:100,isDiscounted:false}),
-    new Product({id:2,name:"Prd2",description:"dolo",price:100,isDiscounted:false}),
-    new Product({id:3,name:"Prd1",description:"dolo",price:100,isDiscounted:false}),
-    
-
-]
+export const productDB: Array<any> = [
+  new Product({
+    id: 1,
+    name: 'Laptop',
+    price: 50000,
+    description: 'Gaming laptop',
+    isDiscounted: false,
+  }),
+  new Product({
+    id: 2,
+    name: 'Phone',
+    price: 20000,
+    description: 'Smartphone',
+    isDiscounted: true,
+  }),
+  new Product({
+    id: 3,
+    name: 'Headphones',
+    price: 3000,
+    description: 'Wireless headphones',
+    isDiscounted: false,
+  }),
+];
